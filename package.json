@@ -1,0 +1,14 @@
+{
+  "name": "postgresql-practice",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "start": "pnpm setup:db && node server.js",
+    "setup:db": "docker compose up -d --wait",
+    "dev": "node server.js",
+    "reset": "docker compose down -v && docker compose up -d --wait",
+    "down": "docker compose down -v",
+    "test": "node test.js"
+  }
+}

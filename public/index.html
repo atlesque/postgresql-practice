@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Postgres Lab</title>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<aside>
+ <div class="brand"><b data-icon="database"></b>Postgres Lab<button id="closeNav" aria-label="Close menu" data-icon="close"></button></div>
+ <div class="progress"><div>Course progress <strong id="score"></strong></div><progress value="0" max="39"></progress></div>
+ <nav aria-label="Course"></nav>
+ <button id="restart"><i data-icon="reset"></i>Reset progress</button>
+</aside>
+<main>
+<header><button id="menu" aria-label="Open menu" data-icon="menu"></button><span id="crumb"></span><button id="schema"><i data-icon="table"></i>Schema</button><button id="prev" aria-label="Previous lesson" data-icon="left"></button><button id="next">Next lesson <i data-icon="right"></i></button></header>
+<div class="layout">
+<article>
+<div class="eyebrow" id="number"></div>
+<h1></h1>
+<p id="theory"></p>
+<div class="label">Example</div>
+<pre id="example"></pre>
+<hr>
+<h2><i data-icon="target"></i>Exercise</h2>
+<p id="task"></p>
+<div class="tools"><button id="hint"><i data-icon="light"></i>Hint</button><button id="answer"><i data-icon="code"></i>Solution</button></div>
+<div id="help" hidden></div>
+</article>
+<section>
+<div class="editor">
+<div class="bar"><i data-icon="terminal"></i>SQL editor <button id="restore" title="Restore starter SQL" aria-label="Restore starter SQL" data-icon="reset"></button></div>
+<div class="codearea"><pre id="lines"></pre><pre id="color" aria-hidden="true"></pre><textarea aria-label="SQL editor" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" placeholder="Write your query here…"></textarea></div>
+<div class="actions"><button id="run"><i data-icon="play"></i>Run <kbd>⌘ ↵</kbd></button><button id="check"><i data-icon="check"></i>Check answer</button></div>
+</div>
+<div class="results">
+<div class="bar"><i data-icon="table"></i>Results <small id="stats"></small></div>
+<div aria-live="polite" id="message" hidden></div>
+<div id="output"></div>
+</div>
+</section>
+</div>
+</main>
+<dialog><div class="bar">Database schema<button aria-label="Close schema" id="close" data-icon="close"></button></div><div id="tables"></div></dialog>
+</body></html>
