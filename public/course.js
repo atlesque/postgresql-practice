@@ -16,7 +16,15 @@ add('Sorting and limits','Rows have no guaranteed order without ORDER BY. DESC p
 add('Distinct values & NULL','NULL represents missing information. Equality with NULL yields unknown. Use IS NULL or IS NOT NULL. DISTINCT removes duplicate output rows.','SELECT DISTINCT status FROM orders;','List each known customer city once.','SELECT DISTINCT city FROM customers WHERE city IS NOT NULL;','Filter missing cities before deduplication.')
 add('Matching text','ILIKE ignores case. A percent sign matches any sequence and an underscore matches one character. IN tests membership in a list. BETWEEN includes both endpoints.',"SELECT name FROM customers WHERE name ILIKE 'm%';","Find customer names containing the letter a, regardless of case.","SELECT name FROM customers WHERE name ILIKE '%a%';","Use % on both sides.")
 add('Expressions & aliases','Expressions calculate a value for each row. AS names an output column. Integer division truncates, so use a decimal literal for fractional math.','SELECT price * 2 AS double_price FROM products;','Return product and its price after a 10% discount, named sale_price.','SELECT product, price * 0.9 AS sale_price FROM products;','Multiply by the fraction left after the discount.')
-add('CASE and COALESCE','CASE chooses the first true branch. ELSE handles the remaining rows. COALESCE returns its first non-null argument.',"SELECT COALESCE(city, 'Unknown') FROM customers;","Return order id and a column size containing bulk when qty is 3 or more, otherwise regular.","SELECT id, CASE WHEN qty >= 3 THEN 'bulk' ELSE 'regular' END AS size FROM orders;","Use CASE WHEN … THEN … ELSE … END.")
+add('CASE and COALESCE',
+ 'For each row, CASE checks WHEN conditions in order and returns the THEN value for the first true condition. If none match, it returns the ELSE value, or NULL if you omit ELSE. END closes the expression and AS names the result. COALESCE returns the first non-null value. For example, Liv has no city, so the query shows Unknown and labels her location as Missing.',
+ `SELECT name, COALESCE(city, 'Unknown') AS city,
+       CASE
+         WHEN city IS NULL THEN 'Missing'
+         WHEN city = 'Bruges' THEN 'Local'
+         ELSE 'Other'
+       END AS location
+FROM customers;`,"Return order id and a column size containing bulk when qty is 3 or more, otherwise regular.","SELECT id, CASE WHEN qty >= 3 THEN 'bulk' ELSE 'regular' END AS size FROM orders;","Use CASE WHEN … THEN … ELSE … END.")
 chapter='Grouping & analysis'
 add('Aggregate functions','COUNT(*) counts rows. COUNT(column) skips nulls, as do SUM, AVG, MIN and MAX. An aggregate without grouping produces a single result row.','SELECT AVG(price) FROM products;','Return the paid order count as orders and total paid qty as drinks.',"SELECT COUNT(*) AS orders, SUM(qty) AS drinks FROM orders WHERE status='paid';",'Filter first, then aggregate.')
 add('GROUP BY and HAVING','GROUP BY produces one row per key. WHERE filters input rows. HAVING filters groups after aggregation.','SELECT status, COUNT(*) FROM orders GROUP BY status;','For non-null customer IDs with multiple orders, show customer_id and order count as n. Include cancelled orders.','SELECT customer_id, COUNT(*) AS n FROM orders WHERE customer_id IS NOT NULL GROUP BY customer_id HAVING COUNT(*) > 1;','Use HAVING COUNT(*) > 1.')
