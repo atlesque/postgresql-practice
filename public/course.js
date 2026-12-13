@@ -24,10 +24,24 @@ add('CASE and COALESCE',
          WHEN city = 'Bruges' THEN 'Local'
          ELSE 'Other'
        END AS location
-FROM customers;`,"Return order id and a column size containing bulk when qty is 3 or more, otherwise regular.","SELECT id, CASE WHEN qty >= 3 THEN 'bulk' ELSE 'regular' END AS size FROM orders;","Use CASE WHEN … THEN … ELSE … END.")
+FROM customers;`,
+ "Return one row for every order in the orders table. Show only two columns, id and size, in that order. Use CASE to label each order 'bulk' if qty is 3 or more and 'regular' if qty is less than 3.",
+ `SELECT id,
+       CASE
+         WHEN qty >= 3 THEN 'bulk'
+         ELSE 'regular'
+       END AS size
+FROM orders;`,
+ "Order 101 has 2 drinks, so its size is 'regular'. Order 103 has 3 drinks, so its size is 'bulk'. Put CASE after id and name the result with END AS size. You don’t need COALESCE because qty can’t be NULL.")
 chapter='Grouping & analysis'
 add('Aggregate functions','COUNT(*) counts rows. COUNT(column) skips nulls, as do SUM, AVG, MIN and MAX. An aggregate without grouping produces a single result row.','SELECT AVG(price) FROM products;','Return the paid order count as orders and total paid qty as drinks.',"SELECT COUNT(*) AS orders, SUM(qty) AS drinks FROM orders WHERE status='paid';",'Filter first, then aggregate.')
-add('GROUP BY and HAVING','GROUP BY produces one row per key. WHERE filters input rows. HAVING filters groups after aggregation.','SELECT status, COUNT(*) FROM orders GROUP BY status;','For non-null customer IDs with multiple orders, show customer_id and order count as n. Include cancelled orders.','SELECT customer_id, COUNT(*) AS n FROM orders WHERE customer_id IS NOT NULL GROUP BY customer_id HAVING COUNT(*) > 1;','Use HAVING COUNT(*) > 1.')
+add('GROUP BY and HAVING',
+ 'WHERE filters individual rows before grouping. GROUP BY combines rows with the same status, and HAVING filters the resulting groups. Here, HAVING keeps the paid group (7 orders) and excludes the cancelled group (1 order).',
+ `SELECT status, COUNT(*) AS order_count
+FROM orders
+GROUP BY status
+HAVING COUNT(*) >= 2;`,
+ 'For non-null customer IDs with multiple orders, show customer_id and order count as n. Include cancelled orders.','SELECT customer_id, COUNT(*) AS n FROM orders WHERE customer_id IS NOT NULL GROUP BY customer_id HAVING COUNT(*) > 1;','Use HAVING COUNT(*) > 1.')
 add('Dates and time buckets','date_trunc rounds down to the beginning of a period. Cast with ::date to remove the time. For timestamps choose the reporting time zone before bucketing.',"SELECT CURRENT_DATE - 7 AS last_week;","Show the first day of each order month as month and total qty as drinks. Include all statuses.","SELECT date_trunc('month',ordered_on)::date AS month, SUM(qty) AS drinks FROM orders GROUP BY 1;","GROUP BY 1 groups on the first output expression.")
 add('Window functions','A window function keeps each input row. PARTITION BY resets the calculation for each group. ORDER BY defines the sequence within a group.','SELECT id, SUM(qty) OVER (ORDER BY id) FROM orders;','Show id, customer_id and order number as seq, starting at 1 per customer in id order. Exclude guest orders.','SELECT id, customer_id, ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY id) AS seq FROM orders WHERE customer_id IS NOT NULL;','Use ROW_NUMBER() OVER (…).','','over')
 chapter='Joining tables'
