@@ -45,6 +45,9 @@ p{color:#43536c;line-height:1.72;font-size:16px;margin:12px 0 22px}
 .label{color:var(--muted);margin:29px 0 11px}
 pre{margin:0;font:14px/1.75 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
 article pre,#help[data-type=hint]{background:#f3f6fb;padding:17px 19px;border-radius:9px;border:1px solid #e6ebf4}
+.example-block{position:relative}
+.example-block pre{padding-right:48px}
+.copy-example{position:absolute;top:8px;right:8px;color:var(--muted)}
 .kw{color:#225ce2;font-weight:600}
 .str{color:#06785a}
 .comment{color:#8494a9}
@@ -105,3 +108,5 @@ aside{display:none}main{margin:0}.open aside,#menu,#closeNav{display:flex}aside{
 @media(max-width:760px){
 .layout,#tables{display:block}article{min-height:0;padding:24px}#crumb,#prev{display:none}#menu{margin-right:auto}header{height:60px}section{padding:15px}.actions{padding:12px}#tables>div{margin-bottom:10px}kbd{display:none}
 }
+#extras summary{cursor:pointer;font-weight:600;margin-top:16px}
+#extras details[open] summary{margin-bottom:8px}
