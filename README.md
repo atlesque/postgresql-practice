@@ -13,7 +13,7 @@ To install this copy at ~/Atlesque/Tools/postgresql-practice, create a private a
 | pnpm start | Start the seeded database and web server |
 | pnpm setup:db | Start only PostgreSQL |
 | pnpm dev | Start only the web server |
-| pnpm test | Run reference queries and sanity checks against the running database |
+| pnpm test | Run examples, reference queries and sanity checks against the running database |
 | pnpm reset | Recreate and reseed the database. Restart the web server after editing seed.sql |
 | pnpm down | Remove this Compose project's database and volumes |
 
@@ -29,4 +29,4 @@ The café has six customers, four products and eight orders. A separate 500,000-
 
 For trusted personal use only. The server binds to loopback, uses a non-superuser role and exposes no database port. SQL is executed directly. The transaction guard is a convenience, not a security boundary. Do not expose this service, paste untrusted SQL, mount sensitive data or point it at another database. The default query timeout is six seconds per statement. Large results are bounded at the client.
 
-Lesson content lives in public/course.js. Database setup lives in seed.sql. To run the SQL tests without Docker, optionally set PGLITE_PATH to the absolute path of an installed @electric-sql/pglite dist/index.js (tested with 0.3.16) and run node test.js. This checks SQL semantics separately from Docker and psql.
+Lesson content lives in public/course.js. Explain each SQL feature introduced in a lesson and show it in a runnable example before asking learners to use it. Use a different question from the exercise and describe a concrete result from the seed data. Add related examples with `more(title, description, sql)` directly after the lesson. Each example runs independently in a fresh transaction. Database setup lives in seed.sql. To run the SQL tests without Docker, optionally set PGLITE_PATH to the absolute path of an installed @electric-sql/pglite dist/index.js (tested with 0.3.16) and run node test.js. This checks SQL semantics separately from Docker and psql.

@@ -4,6 +4,8 @@ import {lessons} from './public/course.js'
 assert.deepEqual(parseCSV('a,b,c\n,"","x,\n""y"\n'),[['a','b','c'],[null,'','x,\n"y']])
 for(const [id,l] of lessons.entries()){
  try{
+  await execute({id,sql:l.example})
+  for(const {sql} of l.extras) await execute({id,sql})
   const r=await execute({id,sql:l.answer,check:true})
   assert.ok(r.pass && r.count>0,l.title)
   console.log(l.title,r.count)
