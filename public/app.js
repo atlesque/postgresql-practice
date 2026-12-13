@@ -6,7 +6,7 @@ const paths={
  left:'M15 6l-6 6 6 6',right:'M9 6l6 6-6 6',down:'M6 9l6 6 6-6',
  target:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0 M12 12h.1',
  light:'M9 17c0-4-4-4-4-9a7 7 0 1 1 14 0c0 5-4 5-4 9z M10 21h4',
- code:'M7 7l-5 5 5 5 M17 7l5 5-5 5 M14 4l-4 16',terminal:'M4 6l6 6-6 6 M12 18h8',
+ code:'M7 7l-5 5 5 5 M17 7l5 5-5 5 M14 4l-4 16',copy:'M8 8h12v12H8z M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2',terminal:'M4 6l6 6-6 6 M12 18h8',
  play:'M6 4l13 8-13 8z',check:'M4 12l5 5 11-11',close:'M6 6l12 12M6 18L18 6',menu:'M3 5h18 M3 12h18 M3 19h18'
 }
 const icon=k=>'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>'
@@ -83,6 +83,12 @@ function help(type){
  if(!h.hidden&&h.dataset.type===type){h.hidden=true;return}
  h.dataset.type=type;h.hidden=false
  h.innerHTML=type==='hint'?esc(l.hint):'<pre>'+highlight(l.answer)+'</pre>'
+}
+$('#useExample').onclick=()=>{
+ editor.value=lessons[data.id].example
+ editor.oninput()
+ blank()
+ editor.focus()
 }
 $('#answer').onclick=()=>help('answer')
 $('#hint').onclick=()=>help('hint')
